@@ -15,8 +15,24 @@ for(const category of ['Science','World','Culture','Food','Sports','Wildcards'])
  }
 }
 const html=await readFile('docs/index.html','utf8');
+assert.ok(!html.includes('__QUESTION_COUNTS__'));
+assert.ok(html.includes('<option value="15">15 questions</option>'));
+assert.ok(html.includes('<option value="20">20 questions</option>'));
 const script=html.match(/<script type="module">([\s\S]*?)<\/script>/)[1].replace(/^import .*;$/m,'');
 new vm.Script(script);
+const ui={category:{value:'Science'},difficulty:{value:'Hard'},rounds:{value:'20',options:[5,10,15,20].map(n=>({value:String(n),disabled:false}))},roundHint:{}};
+const counts=JSON.parse(script.match(/const questionCounts=(\{[^\n]+\});/)[1]);
+const sync=script.match(/function syncQuestionOptions\(\)\{[^\n]+\}/)[0];
+const context=vm.createContext({$:s=>ui[s.slice(1)],questionCounts:counts});
+vm.runInContext(sync+';syncQuestionOptions();',context);
+assert.equal(ui.rounds.value,'10');assert.equal(ui.rounds.options[2].disabled,true);assert.equal(ui.roundHint.hidden,false);
+ui.category.value='Everything';ui.rounds.value='15';vm.runInContext('syncQuestionOptions()',context);assert.equal(ui.rounds.value,'15');assert.ok(ui.rounds.options.every(o=>!o.disabled));assert.equal(ui.roundHint.hidden,true);
+ui.category.value='Science';ui.difficulty.value='Mixed';ui.rounds.value='20';vm.runInContext('syncQuestionOptions()',context);assert.equal(ui.rounds.value,'20');assert.ok(ui.rounds.options.every(o=>!o.disabled));
+for(const category of ['Everything','Science'])for(const difficulty of ['Classic','Mixed','Hard'])for(const rounds of [5,10,15,20]){
+ const options={name:'Length test',category,difficulty,rounds};
+ if(category==='Science'&&difficulty!=='Mixed'&&rounds>10){assert.throws(()=>createRoom(options,bank),/unique questions/);continue}
+ const room=createRoom(options,bank);assert.equal(room.rounds,rounds);assert.equal(room.questions.length,rounds);assert.equal(new Set(room.questions.map(q=>q.id)).size,rounds);
+}
 assert.ok(!html.includes("fetch('/api/"));assert.ok(html.includes('Keep your host tab open'));
 let now=100000;const r=createRoom({name:'Host',rounds:5,category:'Science'},bank,now),host=r.players[0].token;
 const friend=dispatch(r,'join',{name:'Friend'},null,bank,now).token;
@@ -47,7 +63,7 @@ class FakePeer extends EventEmitter{
 }
 const storage=()=>{const m=new Map();return {getItem:k=>m.get(k)||null,setItem:(k,v)=>m.set(k,v)}};
 const hostStorage=storage(),netHost=createApi({PeerClass:()=>FakePeer,storage:hostStorage}),netGuest=createApi({PeerClass:()=>FakePeer,storage:storage()});
-const hs=await netHost('rooms',{name:'Network host',rounds:5,category:'World'}),roomPath='rooms/'+hs.code;
+const hs=await netHost('rooms',{name:'Network host',rounds:20,category:'World',difficulty:'Mixed'}),roomPath='rooms/'+hs.code;
 const gs=await netGuest(roomPath+'/join',{name:'Network guest'});
 assert.equal((await netGuest(roomPath,null,gs)).players.length,2);
 await assert.rejects(netGuest(roomPath+'/start',{},gs),/Only the host/);
@@ -61,6 +77,14 @@ FakePeer.peers.get('good-question-pages-v1-'+hs.code).destroy();
 const restored=createApi({PeerClass:()=>FakePeer,storage:hostStorage});
 assert.equal((await restored(roomPath,null,hs)).round,1);
 assert.equal((await netGuest(roomPath,null,gs)).round,1);
+for(let round=1;round<20;round++){
+ const room=JSON.parse(hostStorage.getItem('gq-pages-host')),choice=room.questions[round].order.indexOf(0);
+ await restored(roomPath+'/answer',{round,choice},hs);
+ await netGuest(roomPath+'/answer',{round,choice},gs);
+ assert.equal((await netGuest(roomPath,null,gs)).revealed,true);
+ await restored(roomPath+'/next',{round},hs);
+}
+assert.equal((await netGuest(roomPath,null,gs)).status,'done');
 const broken=createApi({PeerClass:()=>FakePeer,storage:storage()});await assert.rejects(broken('rooms/ZZZZZZ/join',{name:'Nobody'}),/connect|offline|code/);
 for(const p of FakePeer.peers.values())p.destroy();
-console.log('PASS: Pages script syntax; scoring, timeouts, capacity and expiration; two-client transport; host authorization; answer secrecy; host reload; guest reconnect; unavailable room. Live WebRTC and browser appearance remain unverified.');
+console.log('PASS: Pages script syntax; 5/10/15/20 lengths; available-length UI; unique question limits; complete 20-question multiplayer game; scoring, timeouts, host controls and reconnect. Live WebRTC and browser appearance remain unverified.');

@@ -1,5 +1,6 @@
 import {readFile,writeFile,mkdir,copyFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
+import {questionCounts} from './question-counts.mjs';
 await mkdir('docs',{recursive:true});
 let html=await readFile('worker/game.html','utf8');
 const original=/async function api\(path,data\)\{[^\n]+\}/;
@@ -13,6 +14,7 @@ html=html.replace('Invite everyone before starting. Rooms last 24 hours. Only yo
 html=html.replace('Connection interrupted. Reconnecting automatically…','Connection interrupted. Keep the host’s tab open. Reconnecting automatically…');
 html=html.replace('pollFailures++;','pollFailures++;if(!game){$("#app").innerHTML=\'<div class="screen"><div class="connection" role="status">\'+esc(e.message)+\'</div><p>Trying to reconnect. The host must keep the room open.</p><button class="outline" id="retryHome" style="margin-top:20px">Back to home</button></div>\';$("#retryHome").onclick=()=>{safeStore.remove("gq-pages-session");history.replaceState(null,"",location.pathname);home()};}');
 const bank=JSON.parse(await readFile('worker/questions.json','utf8'));
+html=html.replace('__QUESTION_COUNTS__',JSON.stringify(questionCounts(bank)));
 const core=await readFile('pages/core.mjs','utf8');
 const network=await readFile('pages/network.mjs','utf8');
 const version=createHash('sha256').update(html+core+network+JSON.stringify(bank)).digest('hex').slice(0,12);

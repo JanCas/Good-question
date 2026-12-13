@@ -7,6 +7,8 @@ for(const file of (await readdir('drizzle')).sort())db.exec(await readFile('driz
 const env={DB:{prepare(sql){let args=[];return {bind(...a){args=a;return this},async first(){return db.prepare(sql).get(...args)||null},async all(){return {results:db.prepare(sql).all(...args)}},async run(){const r=db.prepare(sql).run(...args);return {meta:{changes:r.changes}}}}}}};
 const source=await readFile('index.js','utf8');
 const {default:worker}=await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));
+const builtHTML=await (await worker.fetch(new Request('https://trivia.test/'),env)).text();
+assert.ok(!builtHTML.includes('__QUESTION_COUNTS__'));assert.ok(builtHTML.includes('<option value="20">20 questions</option>'));
 const html=await readFile('worker/game.html','utf8');
 new vm.Script(html.match(/<script>([\s\S]*?)<\/script>/)[1]);
 const bank=JSON.parse(await readFile('worker/questions.json','utf8'));
@@ -18,6 +20,14 @@ for(const category of ['Science','World','Culture','Food','Sports','Wildcards'])
  assert.equal(bank.filter(q=>q[0]===category&&!q[7]).length,10);
 }
 async function call(path,data,token){const r=await worker.fetch(new Request('https://trivia.test/api/'+path,{method:data?'POST':'GET',headers:{...(token?{Authorization:'Bearer '+token}:{}),...(data?{'Content-Type':'application/json',Origin:'https://trivia.test'}:{})},body:data?JSON.stringify(data):undefined}),env);return {status:r.status,body:await r.json()}}
+for(const rounds of [15,20])for(const options of [{category:'Everything',difficulty:'Hard'},{category:'Science',difficulty:'Mixed'}]){
+ const response=await call('rooms',{name:'Long game',rounds,...options});assert.equal(response.status,200);
+ const room=db.prepare('SELECT * FROM rooms WHERE code=?').get(response.body.code),questions=JSON.parse(room.questions);
+ assert.equal(room.rounds,rounds);assert.equal(questions.length,rounds);assert.equal(new Set(questions.map(q=>q.id)).size,rounds);
+}
+const previousCount=db.prepare('SELECT COUNT(*) AS n FROM rooms').get().n;
+assert.equal((await call('rooms',{name:'Too few',category:'Science',difficulty:'Hard',rounds:20})).status,400);
+assert.equal(db.prepare('SELECT COUNT(*) AS n FROM rooms').get().n,previousCount);
 for(const difficulty of ['Classic','Mixed','Hard']){
  const made=(await call('rooms',{name:'Difficulty test',category:'Culture',difficulty,rounds:10})).body;
  const saved=db.prepare('SELECT * FROM rooms WHERE code=?').get(made.code);

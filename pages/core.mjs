@@ -5,10 +5,12 @@ const shuffle=items=>{const a=[...items];for(let i=a.length-1;i>0;i--){const j=c
 export function createRoom(options,bank,now=Date.now()){
  const name=nameOf(options.name);if(!name)fail('Enter a nickname first.');
  const category=categories.includes(options.category)?options.category:'Everything';
- const rounds=[5,10].includes(options.rounds)?options.rounds:10;
+ const rounds=[5,10,15,20].includes(options.rounds)?options.rounds:10;
  const difficulty=['Classic','Mixed','Hard'].includes(options.difficulty)?options.difficulty:'Mixed';
+ const pool=bank.map((q,i)=>({q,i})).filter(x=>(category==='Everything'||x.q[0]===category)&&(difficulty==='Mixed'||(x.q[7]||'Classic')===difficulty));
+ if(pool.length<rounds)fail('Only '+pool.length+' unique questions match. Choose fewer questions, Everything, or Mixed difficulty.');
  const id=crypto.randomUUID(),token=crypto.randomUUID();
- return {code:Array.from(crypto.getRandomValues(new Uint8Array(6)),v=>'ABCDEFGHJKLMNPQRSTUVWXYZ'[v%24]).join(''),host:id,category,difficulty,rounds,duration:20,status:'lobby',current:0,started:0,created:now,questions:shuffle(bank.map((q,i)=>({q,i})).filter(x=>(category==='Everything'||x.q[0]===category)&&(difficulty==='Mixed'||(x.q[7]||'Classic')===difficulty))).slice(0,rounds).map(x=>({id:x.i,order:shuffle([0,1,2,3])})),players:[{id,token,name,joined:now}],answers:[]};
+ return {code:Array.from(crypto.getRandomValues(new Uint8Array(6)),v=>'ABCDEFGHJKLMNPQRSTUVWXYZ'[v%24]).join(''),host:id,category,difficulty,rounds,duration:20,status:'lobby',current:0,started:0,created:now,questions:shuffle(pool).slice(0,rounds).map(x=>({id:x.i,order:shuffle([0,1,2,3])})),players:[{id,token,name,joined:now}],answers:[]};
 }
 export function dispatch(room,action,data,token,bank,now=Date.now()){
  if(!room||now-room.created>86400000)fail('This room has expired. Create a new game.',410);

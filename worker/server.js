@@ -18,8 +18,9 @@ export default {async fetch(request,env){
    const name=cleanName(body.name); if(!name) fail('Enter a nickname first.');
    const category=CATEGORIES.includes(body.category)?body.category:'Everything';
    const difficulty=['Classic','Mixed','Hard'].includes(body.difficulty)?body.difficulty:'Mixed';
-   const rounds=[5,10].includes(body.rounds)?body.rounds:10; const duration=[15,20,30].includes(body.duration)?body.duration:20;
+   const rounds=[5,10,15,20].includes(body.rounds)?body.rounds:10; const duration=[15,20,30].includes(body.duration)?body.duration:20;
    const pool=BANK.map((q,i)=>({q,i})).filter(x=>(category==='Everything'||x.q[0]===category)&&(difficulty==='Mixed'||(x.q[7]||'Classic')===difficulty));
+   if(pool.length<rounds)fail('Only '+pool.length+' unique questions match. Choose fewer questions, Everything, or Mixed difficulty.');
    const questions=mix(pool).slice(0,rounds).map(({q,i})=>({id:i,order:mix([0,1,2,3])}));
    const id=crypto.randomUUID(),secret=crypto.randomUUID();let code;let created=false;
    for(let attempt=0;attempt<5&&!created;attempt++){
