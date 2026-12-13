@@ -1,0 +1,24 @@
+{
+  "name": "good-question-multiplayer",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/test-game.mjs",
+    "migrate": "wrangler d1 migrations apply DB --remote",
+    "deploy": "npm run migrate && wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.92.0"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "cloudflare": {
+    "bindings": {
+      "DB": {
+        "description": "Stores trivia rooms, player nicknames, answers, and scores."
+      }
+    }
+  }
+}
