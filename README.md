@@ -1,34 +1,45 @@
 # Good Question
 
-Live trivia for up to 12 friends, playing on their own phones. Six categories, 60 questions, five- or ten-question games, 20-second questions, a live leaderboard, and solo practice. Players enter only a nickname and a room code; they do not need ChatGPT, GitHub, or Cloudflare accounts.
+Live trivia for up to 12 friends on their own phones. Six categories, 60 questions, five- or ten-question games, timed questions, a leaderboard, and solo practice. No player account or ChatGPT login is required.
 
-## Publish a public game
+## GitHub Pages
 
-The owner needs a Cloudflare account. Once this public repository is uploaded, use:
+The complete static site is checked into `docs/`. Enable it in this repository:
+
+1. Open Settings → Pages: https://github.com/JanCas/Good-question/settings/pages
+2. Under Build and deployment, choose **Deploy from a branch**.
+3. Select **main** and **/docs**, then Save.
+4. Wait for GitHub's Pages deployment to finish. The expected URL is https://jancas.github.io/Good-question/ . It is not live until Pages is enabled and deployment succeeds.
+
+One person creates a room and shares its invite link or six-letter code. Friends join on their own devices. The host starts and advances rounds.
+
+### Keep the host online
+
+The host's browser runs the room. Keep its game tab open and in the foreground, and keep the device awake. The game uses PeerJS Cloud to help browsers establish WebRTC connections. Some restrictive networks or NAT configurations can prevent a connection; try another network. There is no privately configured TURN relay. Room state is saved in the host's browser so refreshing can restore it, and players can reconnect. Closing the host tab stops the room until it is reopened. Switching the host to another device does not transfer the room.
+
+This is a casual friends game: question data ships with the static site, and the host controls its clock and scoring. It is not designed to prevent someone from inspecting the source or tampering with their own browser. No microphone or camera access is used.
+
+## Edit and test the Pages game
+
+Use Node.js 24 or newer. There are no build dependencies for the Pages version.
+
+- `npm run build:pages` regenerates docs/ from the shared interface, question bank, and pages/ logic. Commit docs/ after editing.
+- `npm run test:pages` checks scoring, deadlines, token handling, host controls, full games, reconnecting, and the message transport using simulated peers.
+
+Sources: `worker/game.html` for the shared interface; `worker/questions.json` for questions; `pages/core.mjs` for browser-hosted game rules; `pages/network.mjs` for connections; `scripts/build-pages.mjs` for the static build.
+
+Live WebRTC connectivity and visual browser QA were unavailable in the original build environment. Simulated multiplayer tests passed.
+
+PeerJS documentation: https://peerjs.com/client/getting-started and https://peerjs.com/client/faq . The page loads PeerJS 1.5.5 from unpkg and uses the public PeerJS signaling service and the library's default ICE configuration. Players need internet access to these services.
+
+## Optional server-backed deployment
+
+The original Cloudflare Worker implementation remains available. It uses D1 for room state and server-side scoring, so the host tab is only needed for advancing questions. It requires a Cloudflare account owned by the publisher.
 
 [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/JanCas/Good-question)
 
-Review the deployment settings and the host's service terms and limits, then deploy. The setup provisions a D1 database and replaces the example database ID in wrangler.json. Accept the detected build command `npm run build` and deploy command `npm run deploy`. The deploy script applies the three database migrations before publishing the Worker. After deployment, share the public URL printed by Cloudflare; your friends use that URL to join rooms without an account.
+Accept the detected `npm run build` and `npm run deploy` commands. Deployment provisions D1 and substitutes its ID in wrangler.json. `npm run deploy` applies database migrations before deploying. The all-zero database_id is a template placeholder, not an account credential.
 
-If you use a different repository name, update the button URL above.
+For a manual deployment, run `npm install`, `npx wrangler login`, and `npx wrangler d1 create good-question-trivia`. Put the returned database ID in wrangler.json. Then run `npm run build` and `npm run deploy`. Review Cloudflare's current terms, pricing and service limits before publishing.
 
-GitHub stores the code. Cloudflare runs the game and database. GitHub Pages alone cannot run this game's server.
-
-This external deployment has not yet been executed. 
-
-## Manual deployment
-
-Use Node.js 24 or newer. Run `npm install` and `npx wrangler login`. Create a new database with `npx wrangler d1 create good-question-trivia`. Replace the example database_id in wrangler.json with the returned ID, keeping the binding named DB. Then run `npm run build` and `npm run deploy`.
-
-## Source and checks
-
-- worker/game.html: interface and client logic.
-- worker/server.js: room API, authorization, deadlines and scoring.
-- worker/questions.json: question bank, with the correct answer first in each source entry; options are shuffled for players.
-- drizzle/: ordered schema migrations.
-
-Run `npm run build` to generate index.js. Run `npm test` for a full two-player game and checks for hidden answers, authorization, scoring, duplicate answers, stale rounds, timeouts, room capacity and expiration. Tests run with Node 24 and no third-party dependencies. Browser visual QA was unavailable in the original build environment.
-
-Correct answers earn 500–1,000 points based on server receipt time. Rooms expire after 24 hours; expired database rows are not automatically deleted. Player session secrets are stored on each player's device for reconnecting and are never included in shared room responses.
-
-Official deployment documentation: https://developers.cloudflare.com/workers/platform/deploy-buttons/
+`npm run build` builds the Worker and `npm test` tests the server-backed game. Rooms expire after 24 hours; expired database records are not automatically deleted.

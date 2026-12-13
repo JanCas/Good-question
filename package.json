@@ -6,7 +6,9 @@
     "build": "node scripts/build.mjs",
     "test": "node scripts/test-game.mjs",
     "migrate": "wrangler d1 migrations apply DB --remote",
-    "deploy": "npm run migrate && wrangler deploy"
+    "deploy": "npm run migrate && wrangler deploy",
+    "build:pages": "node scripts/build-pages.mjs",
+    "test:pages": "node scripts/build-pages.mjs && node scripts/test-pages.mjs"
   },
   "devDependencies": {
     "wrangler": "^4.92.0"
