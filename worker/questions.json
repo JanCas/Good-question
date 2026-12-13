@@ -1,62 +1,1142 @@
 [
-["Science","Which planet has the shortest day?","Jupiter","Mercury","Mars","Venus","Jupiter rotates once in roughly 10 hours."],
-["Science","What is the chemical symbol for gold?","Au","Ag","Gd","Go","Au comes from the Latin word aurum."],
-["Science","What does a light-year measure?","Distance","Time","Brightness","Energy","A light-year is the distance light travels in one year."],
-["Science","Which part of a cell contains most of its DNA?","Nucleus","Ribosome","Cell membrane","Cytoplasm","In eukaryotic cells, most DNA is inside the nucleus."],
-["Science","Which gas makes up most of Earth's atmosphere?","Nitrogen","Oxygen","Carbon dioxide","Hydrogen","Nitrogen accounts for about 78% of dry air."],
-["Science","What is the hardest mineral on the Mohs scale?","Diamond","Quartz","Topaz","Corundum","Diamond ranks 10 on the Mohs hardness scale."],
-["Science","What kind of animal is an axolotl?","Salamander","Lizard","Fish","Snake","Axolotls are salamanders that retain juvenile features as adults."],
-["Science","Which of these has no electrical charge?","Neutron","Proton","Electron","Positron","A neutron is electrically neutral."],
-["Science","What is the main source of the Sun's energy?","Nuclear fusion","Nuclear fission","Combustion","Chemical batteries","The Sun fuses hydrogen into helium in its core."],
-["Science","How many bones are usually in an adult human skeleton?","206","186","226","246","The standard count is 206; individual variation can occur."],
-["World","Which country has the city of Marrakech?","Morocco","Egypt","Jordan","Tunisia","Marrakech sits near the Atlas Mountains in Morocco."],
-["World","Which ocean is the largest by surface area?","Pacific","Atlantic","Indian","Arctic","The Pacific covers more area than any other ocean."],
-["World","What is the capital of Canada?","Ottawa","Toronto","Montreal","Vancouver","Ottawa is Canada's federal capital."],
-["World","Which river flows through Budapest?","Danube","Rhine","Seine","Thames","The Danube separates the historic areas of Buda and Pest."],
-["World","Which country is completely surrounded by South Africa?","Lesotho","Eswatini","Botswana","Namibia","Lesotho is an enclave entirely within South Africa."],
-["World","In which country is Machu Picchu?","Peru","Bolivia","Ecuador","Chile","The Inca site is high in the Andes in Peru."],
-["World","Which desert covers much of northern Africa?","Sahara","Gobi","Kalahari","Atacama","The Sahara stretches across northern Africa."],
-["World","Which city lies on two continents, Europe and Asia?","Istanbul","Athens","Lisbon","Cairo","Istanbul spans the Bosporus between Europe and Asia."],
-["World","Which country is home to the ancient city of Petra?","Jordan","Greece","Turkey","Lebanon","Petra is famous for buildings carved into sandstone cliffs."],
-["World","Which is the largest island in the Mediterranean Sea?","Sicily","Sardinia","Cyprus","Crete","Sicily is the Mediterranean's largest island."],
-["Culture","Who painted The Starry Night?","Vincent van Gogh","Claude Monet","Pablo Picasso","Salvador Dalí","Van Gogh painted The Starry Night in 1889."],
-["Culture","Which band released the album Abbey Road?","The Beatles","Queen","Fleetwood Mac","The Rolling Stones","Abbey Road was released by the Beatles in 1969."],
-["Culture","Who wrote Pride and Prejudice?","Jane Austen","Charlotte Brontë","Mary Shelley","Virginia Woolf","Jane Austen's novel was published in 1813."],
-["Culture","In Greek mythology, who is the god of the sea?","Poseidon","Apollo","Hermes","Ares","Poseidon is often depicted holding a trident."],
-["Culture","Which instrument typically has 88 keys?","Piano","Violin","Clarinet","Trumpet","A standard full-size piano has 52 white and 36 black keys."],
-["Culture","Who directed the 1993 film Jurassic Park?","Steven Spielberg","James Cameron","George Lucas","Ridley Scott","Spielberg directed the adaptation of Michael Crichton's novel."],
-["Culture","Which fictional detective lives at 221B Baker Street?","Sherlock Holmes","Hercule Poirot","Philip Marlowe","Miss Marple","Arthur Conan Doyle gave Holmes his famous London address."],
-["Culture","Which artist painted the ceiling of the Sistine Chapel?","Michelangelo","Leonardo da Vinci","Raphael","Donatello","Michelangelo painted the ceiling between 1508 and 1512."],
-["Culture","Which animated film features a rat named Remy?","Ratatouille","Zootopia","Flushed Away","The Rescuers","Remy dreams of becoming a chef in Paris."],
-["Culture","Which composer wrote The Four Seasons?","Antonio Vivaldi","Johann Sebastian Bach","Wolfgang Amadeus Mozart","Ludwig van Beethoven","The Four Seasons is a set of four violin concertos."],
-["Food","Which ingredient gives hummus its main base?","Chickpeas","Lentils","White beans","Potatoes","Traditional hummus blends chickpeas with tahini and other ingredients."],
-["Food","What is the main ingredient in traditional guacamole?","Avocado","Tomatillo","Zucchini","Green peas","Avocado provides guacamole's creamy base."],
-["Food","Which spice comes from the dried stigmas of a crocus flower?","Saffron","Turmeric","Cumin","Paprika","Each flower produces just a few saffron stigmas."],
-["Food","Which country is the origin of kimchi?","Korea","Japan","Thailand","Vietnam","Kimchi is a family of Korean fermented vegetable dishes."],
-["Food","Which pasta is shaped like small rice grains?","Orzo","Penne","Fusilli","Rigatoni","Orzo resembles rice, but is pasta."],
-["Food","What gives bread dough its rise in yeast fermentation?","Carbon dioxide","Oxygen","Nitrogen","Helium","Yeast produces carbon dioxide, which forms bubbles in the dough."],
-["Food","Which fruit is dried to make a prune?","Plum","Apricot","Fig","Cherry","Prunes are dried plums."],
-["Food","Which of these is a Japanese citrus fruit?","Yuzu","Lychee","Rambutan","Mangosteen","Yuzu is an aromatic citrus used widely in Japanese cooking."],
-["Food","What is tofu traditionally made from?","Soybeans","Chickpeas","Rice","Oats","Tofu is made by coagulating soy milk."],
-["Food","Which cooking term means to cook in gently simmering liquid?","Poach","Sauté","Broil","Sear","Poaching uses gentle heat and liquid."],
-["Sports","How many players per team are on court in basketball?","5","6","7","8","Each basketball team fields five players at a time."],
-["Sports","In tennis, what follows deuce when a player wins one point?","Advantage","Match point","Love","A tiebreak","A player gains advantage and needs the next point to win the game."],
-["Sports","Which sport uses the terms birdie and eagle?","Golf","Cricket","Rugby","Badminton","A birdie is one under par; an eagle is two under."],
-["Sports","What is the official marathon distance?","42.195 km","40 km","41.5 km","45 km","A marathon is 42.195 km, or about 26.2 miles."],
-["Sports","Which swimming stroke uses a simultaneous dolphin kick?","Butterfly","Backstroke","Breaststroke","Freestyle","Butterfly pairs simultaneous arm movements with a dolphin kick."],
-["Sports","How many rings are in the Olympic symbol?","5","4","6","7","The five interlocking rings represent the union of the five continents."],
-["Sports","In baseball, how many strikes normally make an out?","3","2","4","5","A batter strikes out on the third strike, subject to the uncaught third-strike rule."],
-["Sports","Which sport is played at Wimbledon?","Tennis","Cricket","Golf","Squash","Wimbledon is a grass-court tennis tournament."],
-["Sports","In soccer, how far is the penalty mark from the goal line?","12 yards","8 yards","10 yards","15 yards","The penalty mark is 12 yards, or 11 metres, from the goal line."],
-["Sports","Which sport features a pommel horse?","Gymnastics","Equestrian jumping","Fencing","Wrestling","The pommel horse is an apparatus in artistic gymnastics."],
-["Wildcards","How many sides does a dodecagon have?","12","10","14","16","Dodeca- means twelve."],
-["Wildcards","What does the Roman numeral XL represent?","40","60","90","110","X before L means ten less than fifty."],
-["Wildcards","Which chess piece can jump over other pieces?","Knight","Bishop","Rook","Queen","The knight moves in an L shape and can leap over pieces."],
-["Wildcards","What is the only even prime number?","2","0","4","6","Every other even positive integer is divisible by 2."],
-["Wildcards","Which language gave us the word karaoke?","Japanese","Korean","Italian","Portuguese","Karaoke combines Japanese words meaning empty and orchestra."],
-["Wildcards","What does the Q in QR code stand for?","Quick","Quantum","Query","Quality","QR stands for Quick Response."],
-["Wildcards","Which board game uses a board with 64 squares?","Chess","Monopoly","Scrabble","Clue","A chessboard has eight rows and eight columns."],
-["Wildcards","How many faces does a cube have?","6","4","8","12","A cube has six square faces."],
-["Wildcards","Which month is named after the Roman god Janus?","January","March","June","August","Janus was associated with beginnings and doorways."],
-["Wildcards","Which of these is a palindrome?","Racecar","Rocket","Rainbow","Raccoon","Racecar reads the same forward and backward." ]
+  [
+    "Science",
+    "Which planet has the shortest day?",
+    "Jupiter",
+    "Mercury",
+    "Mars",
+    "Venus",
+    "Jupiter rotates once in roughly 10 hours."
+  ],
+  [
+    "Science",
+    "What is the chemical symbol for gold?",
+    "Au",
+    "Ag",
+    "Gd",
+    "Go",
+    "Au comes from the Latin word aurum."
+  ],
+  [
+    "Science",
+    "What does a light-year measure?",
+    "Distance",
+    "Time",
+    "Brightness",
+    "Energy",
+    "A light-year is the distance light travels in one year."
+  ],
+  [
+    "Science",
+    "Which part of a cell contains most of its DNA?",
+    "Nucleus",
+    "Ribosome",
+    "Cell membrane",
+    "Cytoplasm",
+    "In eukaryotic cells, most DNA is inside the nucleus."
+  ],
+  [
+    "Science",
+    "Which gas makes up most of Earth's atmosphere?",
+    "Nitrogen",
+    "Oxygen",
+    "Carbon dioxide",
+    "Hydrogen",
+    "Nitrogen accounts for about 78% of dry air."
+  ],
+  [
+    "Science",
+    "What is the hardest mineral on the Mohs scale?",
+    "Diamond",
+    "Quartz",
+    "Topaz",
+    "Corundum",
+    "Diamond ranks 10 on the Mohs hardness scale."
+  ],
+  [
+    "Science",
+    "What kind of animal is an axolotl?",
+    "Salamander",
+    "Lizard",
+    "Fish",
+    "Snake",
+    "Axolotls are salamanders that retain juvenile features as adults."
+  ],
+  [
+    "Science",
+    "Which of these has no electrical charge?",
+    "Neutron",
+    "Proton",
+    "Electron",
+    "Positron",
+    "A neutron is electrically neutral."
+  ],
+  [
+    "Science",
+    "What is the main source of the Sun's energy?",
+    "Nuclear fusion",
+    "Nuclear fission",
+    "Combustion",
+    "Chemical batteries",
+    "The Sun fuses hydrogen into helium in its core."
+  ],
+  [
+    "Science",
+    "How many bones are usually in an adult human skeleton?",
+    "206",
+    "186",
+    "226",
+    "246",
+    "The standard count is 206; individual variation can occur."
+  ],
+  [
+    "World",
+    "Which country has the city of Marrakech?",
+    "Morocco",
+    "Egypt",
+    "Jordan",
+    "Tunisia",
+    "Marrakech sits near the Atlas Mountains in Morocco."
+  ],
+  [
+    "World",
+    "Which ocean is the largest by surface area?",
+    "Pacific",
+    "Atlantic",
+    "Indian",
+    "Arctic",
+    "The Pacific covers more area than any other ocean."
+  ],
+  [
+    "World",
+    "What is the capital of Canada?",
+    "Ottawa",
+    "Toronto",
+    "Montreal",
+    "Vancouver",
+    "Ottawa is Canada's federal capital."
+  ],
+  [
+    "World",
+    "Which river flows through Budapest?",
+    "Danube",
+    "Rhine",
+    "Seine",
+    "Thames",
+    "The Danube separates the historic areas of Buda and Pest."
+  ],
+  [
+    "World",
+    "Which country is completely surrounded by South Africa?",
+    "Lesotho",
+    "Eswatini",
+    "Botswana",
+    "Namibia",
+    "Lesotho is an enclave entirely within South Africa."
+  ],
+  [
+    "World",
+    "In which country is Machu Picchu?",
+    "Peru",
+    "Bolivia",
+    "Ecuador",
+    "Chile",
+    "The Inca site is high in the Andes in Peru."
+  ],
+  [
+    "World",
+    "Which desert covers much of northern Africa?",
+    "Sahara",
+    "Gobi",
+    "Kalahari",
+    "Atacama",
+    "The Sahara stretches across northern Africa."
+  ],
+  [
+    "World",
+    "Which city lies on two continents, Europe and Asia?",
+    "Istanbul",
+    "Athens",
+    "Lisbon",
+    "Cairo",
+    "Istanbul spans the Bosporus between Europe and Asia."
+  ],
+  [
+    "World",
+    "Which country is home to the ancient city of Petra?",
+    "Jordan",
+    "Greece",
+    "Turkey",
+    "Lebanon",
+    "Petra is famous for buildings carved into sandstone cliffs."
+  ],
+  [
+    "World",
+    "Which is the largest island in the Mediterranean Sea?",
+    "Sicily",
+    "Sardinia",
+    "Cyprus",
+    "Crete",
+    "Sicily is the Mediterranean's largest island."
+  ],
+  [
+    "Culture",
+    "Who painted The Starry Night?",
+    "Vincent van Gogh",
+    "Claude Monet",
+    "Pablo Picasso",
+    "Salvador Dalí",
+    "Van Gogh painted The Starry Night in 1889."
+  ],
+  [
+    "Culture",
+    "Which band released the album Abbey Road?",
+    "The Beatles",
+    "Queen",
+    "Fleetwood Mac",
+    "The Rolling Stones",
+    "Abbey Road was released by the Beatles in 1969."
+  ],
+  [
+    "Culture",
+    "Who wrote Pride and Prejudice?",
+    "Jane Austen",
+    "Charlotte Brontë",
+    "Mary Shelley",
+    "Virginia Woolf",
+    "Jane Austen's novel was published in 1813."
+  ],
+  [
+    "Culture",
+    "In Greek mythology, who is the god of the sea?",
+    "Poseidon",
+    "Apollo",
+    "Hermes",
+    "Ares",
+    "Poseidon is often depicted holding a trident."
+  ],
+  [
+    "Culture",
+    "Which instrument typically has 88 keys?",
+    "Piano",
+    "Violin",
+    "Clarinet",
+    "Trumpet",
+    "A standard full-size piano has 52 white and 36 black keys."
+  ],
+  [
+    "Culture",
+    "Who directed the 1993 film Jurassic Park?",
+    "Steven Spielberg",
+    "James Cameron",
+    "George Lucas",
+    "Ridley Scott",
+    "Spielberg directed the adaptation of Michael Crichton's novel."
+  ],
+  [
+    "Culture",
+    "Which fictional detective lives at 221B Baker Street?",
+    "Sherlock Holmes",
+    "Hercule Poirot",
+    "Philip Marlowe",
+    "Miss Marple",
+    "Arthur Conan Doyle gave Holmes his famous London address."
+  ],
+  [
+    "Culture",
+    "Which artist painted the ceiling of the Sistine Chapel?",
+    "Michelangelo",
+    "Leonardo da Vinci",
+    "Raphael",
+    "Donatello",
+    "Michelangelo painted the ceiling between 1508 and 1512."
+  ],
+  [
+    "Culture",
+    "Which animated film features a rat named Remy?",
+    "Ratatouille",
+    "Zootopia",
+    "Flushed Away",
+    "The Rescuers",
+    "Remy dreams of becoming a chef in Paris."
+  ],
+  [
+    "Culture",
+    "Which composer wrote The Four Seasons?",
+    "Antonio Vivaldi",
+    "Johann Sebastian Bach",
+    "Wolfgang Amadeus Mozart",
+    "Ludwig van Beethoven",
+    "The Four Seasons is a set of four violin concertos."
+  ],
+  [
+    "Food",
+    "Which ingredient gives hummus its main base?",
+    "Chickpeas",
+    "Lentils",
+    "White beans",
+    "Potatoes",
+    "Traditional hummus blends chickpeas with tahini and other ingredients."
+  ],
+  [
+    "Food",
+    "What is the main ingredient in traditional guacamole?",
+    "Avocado",
+    "Tomatillo",
+    "Zucchini",
+    "Green peas",
+    "Avocado provides guacamole's creamy base."
+  ],
+  [
+    "Food",
+    "Which spice comes from the dried stigmas of a crocus flower?",
+    "Saffron",
+    "Turmeric",
+    "Cumin",
+    "Paprika",
+    "Each flower produces just a few saffron stigmas."
+  ],
+  [
+    "Food",
+    "Which country is the origin of kimchi?",
+    "Korea",
+    "Japan",
+    "Thailand",
+    "Vietnam",
+    "Kimchi is a family of Korean fermented vegetable dishes."
+  ],
+  [
+    "Food",
+    "Which pasta is shaped like small rice grains?",
+    "Orzo",
+    "Penne",
+    "Fusilli",
+    "Rigatoni",
+    "Orzo resembles rice, but is pasta."
+  ],
+  [
+    "Food",
+    "What gives bread dough its rise in yeast fermentation?",
+    "Carbon dioxide",
+    "Oxygen",
+    "Nitrogen",
+    "Helium",
+    "Yeast produces carbon dioxide, which forms bubbles in the dough."
+  ],
+  [
+    "Food",
+    "Which fruit is dried to make a prune?",
+    "Plum",
+    "Apricot",
+    "Fig",
+    "Cherry",
+    "Prunes are dried plums."
+  ],
+  [
+    "Food",
+    "Which of these is a Japanese citrus fruit?",
+    "Yuzu",
+    "Lychee",
+    "Rambutan",
+    "Mangosteen",
+    "Yuzu is an aromatic citrus used widely in Japanese cooking."
+  ],
+  [
+    "Food",
+    "What is tofu traditionally made from?",
+    "Soybeans",
+    "Chickpeas",
+    "Rice",
+    "Oats",
+    "Tofu is made by coagulating soy milk."
+  ],
+  [
+    "Food",
+    "Which cooking term means to cook in gently simmering liquid?",
+    "Poach",
+    "Sauté",
+    "Broil",
+    "Sear",
+    "Poaching uses gentle heat and liquid."
+  ],
+  [
+    "Sports",
+    "How many players per team are on court in basketball?",
+    "5",
+    "6",
+    "7",
+    "8",
+    "Each basketball team fields five players at a time."
+  ],
+  [
+    "Sports",
+    "In tennis, what follows deuce when a player wins one point?",
+    "Advantage",
+    "Match point",
+    "Love",
+    "A tiebreak",
+    "A player gains advantage and needs the next point to win the game."
+  ],
+  [
+    "Sports",
+    "Which sport uses the terms birdie and eagle?",
+    "Golf",
+    "Cricket",
+    "Rugby",
+    "Badminton",
+    "A birdie is one under par; an eagle is two under."
+  ],
+  [
+    "Sports",
+    "What is the official marathon distance?",
+    "42.195 km",
+    "40 km",
+    "41.5 km",
+    "45 km",
+    "A marathon is 42.195 km, or about 26.2 miles."
+  ],
+  [
+    "Sports",
+    "Which swimming stroke uses a simultaneous dolphin kick?",
+    "Butterfly",
+    "Backstroke",
+    "Breaststroke",
+    "Freestyle",
+    "Butterfly pairs simultaneous arm movements with a dolphin kick."
+  ],
+  [
+    "Sports",
+    "How many rings are in the Olympic symbol?",
+    "5",
+    "4",
+    "6",
+    "7",
+    "The five interlocking rings represent the union of the five continents."
+  ],
+  [
+    "Sports",
+    "In baseball, how many strikes normally make an out?",
+    "3",
+    "2",
+    "4",
+    "5",
+    "A batter strikes out on the third strike, subject to the uncaught third-strike rule."
+  ],
+  [
+    "Sports",
+    "Which sport is played at Wimbledon?",
+    "Tennis",
+    "Cricket",
+    "Golf",
+    "Squash",
+    "Wimbledon is a grass-court tennis tournament."
+  ],
+  [
+    "Sports",
+    "In soccer, how far is the penalty mark from the goal line?",
+    "12 yards",
+    "8 yards",
+    "10 yards",
+    "15 yards",
+    "The penalty mark is 12 yards, or 11 metres, from the goal line."
+  ],
+  [
+    "Sports",
+    "Which sport features a pommel horse?",
+    "Gymnastics",
+    "Equestrian jumping",
+    "Fencing",
+    "Wrestling",
+    "The pommel horse is an apparatus in artistic gymnastics."
+  ],
+  [
+    "Wildcards",
+    "How many sides does a dodecagon have?",
+    "12",
+    "10",
+    "14",
+    "16",
+    "Dodeca- means twelve."
+  ],
+  [
+    "Wildcards",
+    "What does the Roman numeral XL represent?",
+    "40",
+    "60",
+    "90",
+    "110",
+    "X before L means ten less than fifty."
+  ],
+  [
+    "Wildcards",
+    "Which chess piece can jump over other pieces?",
+    "Knight",
+    "Bishop",
+    "Rook",
+    "Queen",
+    "The knight moves in an L shape and can leap over pieces."
+  ],
+  [
+    "Wildcards",
+    "What is the only even prime number?",
+    "2",
+    "0",
+    "4",
+    "6",
+    "Every other even positive integer is divisible by 2."
+  ],
+  [
+    "Wildcards",
+    "Which language gave us the word karaoke?",
+    "Japanese",
+    "Korean",
+    "Italian",
+    "Portuguese",
+    "Karaoke combines Japanese words meaning empty and orchestra."
+  ],
+  [
+    "Wildcards",
+    "What does the Q in QR code stand for?",
+    "Quick",
+    "Quantum",
+    "Query",
+    "Quality",
+    "QR stands for Quick Response."
+  ],
+  [
+    "Wildcards",
+    "Which board game uses a board with 64 squares?",
+    "Chess",
+    "Monopoly",
+    "Scrabble",
+    "Clue",
+    "A chessboard has eight rows and eight columns."
+  ],
+  [
+    "Wildcards",
+    "How many faces does a cube have?",
+    "6",
+    "4",
+    "8",
+    "12",
+    "A cube has six square faces."
+  ],
+  [
+    "Wildcards",
+    "Which month is named after the Roman god Janus?",
+    "January",
+    "March",
+    "June",
+    "August",
+    "Janus was associated with beginnings and doorways."
+  ],
+  [
+    "Wildcards",
+    "Which of these is a palindrome?",
+    "Racecar",
+    "Rocket",
+    "Rainbow",
+    "Raccoon",
+    "Racecar reads the same forward and backward."
+  ],
+  [
+    "Science",
+    "The SI unit katal measures which quantity?",
+    "Catalytic activity",
+    "Radioactive activity",
+    "Absorbed radiation dose",
+    "Electric conductance",
+    "One katal corresponds to one mole of reaction events per second.",
+    "Hard"
+  ],
+  [
+    "Science",
+    "The Chandrasekhar limit is about 1.4 solar masses for which stellar object?",
+    "A white dwarf",
+    "A neutron star",
+    "A red giant",
+    "A main-sequence star",
+    "Electron degeneracy pressure supports a white dwarf only up to roughly this mass.",
+    "Hard"
+  ],
+  [
+    "Science",
+    "Which element was identified in the Sun's spectrum before it was isolated on Earth?",
+    "Helium",
+    "Neon",
+    "Argon",
+    "Krypton",
+    "Helium's solar spectral signature was observed in 1868, before its terrestrial isolation.",
+    "Hard"
+  ],
+  [
+    "Science",
+    "Which amino acid forms the disulfide bridges that help stabilize many proteins?",
+    "Cysteine",
+    "Methionine",
+    "Serine",
+    "Tyrosine",
+    "Two cysteine side chains can oxidize to form a sulfur–sulfur bond.",
+    "Hard"
+  ],
+  [
+    "Science",
+    "Which particles mediate the strong interaction between quarks?",
+    "Gluons",
+    "Photons",
+    "W bosons",
+    "Z bosons",
+    "Gluons carry the strong interaction; photons carry the electromagnetic interaction.",
+    "Hard"
+  ],
+  [
+    "Science",
+    "Which major moon orbits its planet in the opposite direction to the planet's rotation?",
+    "Triton",
+    "Titan",
+    "Ganymede",
+    "Callisto",
+    "Neptune's moon Triton has a retrograde orbit, consistent with a captured origin.",
+    "Hard"
+  ],
+  [
+    "Science",
+    "Which gas dominates Titan's atmosphere?",
+    "Nitrogen",
+    "Methane",
+    "Carbon dioxide",
+    "Hydrogen",
+    "Titan's atmosphere is mainly nitrogen; methane is a smaller but important component.",
+    "Hard"
+  ],
+  [
+    "Science",
+    "Which thermodynamic process involves no heat transfer across the system boundary?",
+    "Adiabatic",
+    "Isothermal",
+    "Isobaric",
+    "Isochoric",
+    "Adiabatic means no heat transfer. Temperature can still change when work is done.",
+    "Hard"
+  ],
+  [
+    "Science",
+    "The Gutenberg discontinuity separates which layers of Earth?",
+    "Mantle and outer core",
+    "Crust and mantle",
+    "Outer core and inner core",
+    "Lithosphere and asthenosphere",
+    "The mantle–core boundary lies about 2,900 kilometres below the surface.",
+    "Hard"
+  ],
+  [
+    "Science",
+    "The Pauli exclusion principle applies to which class of particles?",
+    "Fermions",
+    "Bosons",
+    "All massless particles",
+    "Only electrically charged particles",
+    "Identical fermions cannot occupy the same complete quantum state.",
+    "Hard"
+  ],
+  [
+    "World",
+    "Which of these countries is doubly landlocked?",
+    "Liechtenstein",
+    "Andorra",
+    "San Marino",
+    "Lesotho",
+    "Liechtenstein borders only Austria and Switzerland, both themselves landlocked.",
+    "Hard"
+  ],
+  [
+    "World",
+    "Which sea is bounded by ocean currents rather than coastlines?",
+    "Sargasso Sea",
+    "Bering Sea",
+    "Adriatic Sea",
+    "Caribbean Sea",
+    "The Sargasso Sea lies within the North Atlantic subtropical gyre.",
+    "Hard"
+  ],
+  [
+    "World",
+    "Which strait connects the Red Sea with the Gulf of Aden?",
+    "Bab el-Mandeb",
+    "Strait of Hormuz",
+    "Strait of Malacca",
+    "Sunda Strait",
+    "Bab el-Mandeb lies between the Arabian Peninsula and the Horn of Africa.",
+    "Hard"
+  ],
+  [
+    "World",
+    "Which Great Lake lies entirely within the United States?",
+    "Lake Michigan",
+    "Lake Superior",
+    "Lake Huron",
+    "Lake Ontario",
+    "The other four Great Lakes are shared by the United States and Canada.",
+    "Hard"
+  ],
+  [
+    "World",
+    "Which of these African countries has Portuguese as an official language?",
+    "Angola",
+    "Ghana",
+    "Benin",
+    "Gabon",
+    "Portuguese is Angola's official language, reflecting its colonial history.",
+    "Hard"
+  ],
+  [
+    "World",
+    "K2 is part of which mountain range?",
+    "Karakoram",
+    "Hindu Kush",
+    "Pamir",
+    "Tian Shan",
+    "K2 stands in the Karakoram on the China–Pakistan border.",
+    "Hard"
+  ],
+  [
+    "World",
+    "What is Bolivia's constitutional capital?",
+    "Sucre",
+    "La Paz",
+    "Santa Cruz de la Sierra",
+    "Cochabamba",
+    "Sucre is the constitutional capital; La Paz is the seat of government.",
+    "Hard"
+  ],
+  [
+    "World",
+    "Angkor was a major centre of which empire?",
+    "Khmer Empire",
+    "Srivijaya Empire",
+    "Majapahit Empire",
+    "Ayutthaya Kingdom",
+    "Angkor preserves successive capitals of the Khmer Empire in present-day Cambodia.",
+    "Hard"
+  ],
+  [
+    "World",
+    "Which river passes Vienna, Bratislava, Budapest and Belgrade?",
+    "Danube",
+    "Rhine",
+    "Elbe",
+    "Dnieper",
+    "These four national capitals stand directly on the Danube.",
+    "Hard"
+  ],
+  [
+    "World",
+    "The Atacama Desert lies primarily in which country?",
+    "Chile",
+    "Peru",
+    "Argentina",
+    "Bolivia",
+    "The Atacama occupies much of northern Chile, west of the Andes.",
+    "Hard"
+  ],
+  [
+    "Culture",
+    "Who wrote the short-story collection Ficciones?",
+    "Jorge Luis Borges",
+    "Julio Cortázar",
+    "Gabriel García Márquez",
+    "Mario Vargas Llosa",
+    "Borges's collection includes stories built around imaginary books, labyrinths and memory.",
+    "Hard"
+  ],
+  [
+    "Culture",
+    "Who painted The Ambassadors, with its famously distorted skull?",
+    "Hans Holbein the Younger",
+    "Albrecht Dürer",
+    "Jan van Eyck",
+    "Pieter Bruegel the Elder",
+    "Holbein's 1533 painting contains an anamorphic skull that resolves from an oblique viewpoint.",
+    "Hard"
+  ],
+  [
+    "Culture",
+    "Mussorgsky originally wrote Pictures at an Exhibition for which instrument?",
+    "Solo piano",
+    "Pipe organ",
+    "Solo violin",
+    "Harpsichord",
+    "The work began as a piano suite; Ravel's orchestration came later.",
+    "Hard"
+  ],
+  [
+    "Culture",
+    "Who directed the 1950 film Rashomon?",
+    "Akira Kurosawa",
+    "Yasujirō Ozu",
+    "Kenji Mizoguchi",
+    "Masaki Kobayashi",
+    "Kurosawa's film presents conflicting accounts of the same incident.",
+    "Hard"
+  ],
+  [
+    "Culture",
+    "Who wrote the novel Invisible Man, first published in 1952?",
+    "Ralph Ellison",
+    "Richard Wright",
+    "James Baldwin",
+    "Langston Hughes",
+    "Ellison's novel follows an unnamed Black narrator; it is distinct from H. G. Wells's The Invisible Man.",
+    "Hard"
+  ],
+  [
+    "Culture",
+    "Who wrote Things Fall Apart?",
+    "Chinua Achebe",
+    "Wole Soyinka",
+    "Ngũgĩ wa Thiong'o",
+    "Ben Okri",
+    "Achebe's novel centres on Okonkwo and an Igbo community facing colonial disruption.",
+    "Hard"
+  ],
+  [
+    "Culture",
+    "The Pritzker Prize recognizes achievement in which field?",
+    "Architecture",
+    "Sculpture",
+    "Poetry",
+    "Film directing",
+    "The prize honours a living architect or architects for a body of built work.",
+    "Hard"
+  ],
+  [
+    "Culture",
+    "Who composed the ballet The Rite of Spring?",
+    "Igor Stravinsky",
+    "Sergei Prokofiev",
+    "Dmitri Shostakovich",
+    "Sergei Rachmaninoff",
+    "Stravinsky's ballet premiered in Paris in 1913.",
+    "Hard"
+  ],
+  [
+    "Culture",
+    "Who composed Take Five, made famous by the Dave Brubeck Quartet?",
+    "Paul Desmond",
+    "Dave Brubeck",
+    "Bill Evans",
+    "Gerry Mulligan",
+    "The quartet's saxophonist Paul Desmond wrote the tune, which is in 5/4 time.",
+    "Hard"
+  ],
+  [
+    "Culture",
+    "Which composer wrote the opera Wozzeck?",
+    "Alban Berg",
+    "Arnold Schoenberg",
+    "Anton Webern",
+    "Paul Hindemith",
+    "Berg based his opera on Georg Büchner's play Woyzeck.",
+    "Hard"
+  ],
+  [
+    "Food",
+    "The organism Aspergillus oryzae, used to make koji, is what?",
+    "A mold",
+    "A bacterium",
+    "A yeast",
+    "An alga",
+    "Koji mold produces enzymes that help break down starches and proteins during fermentation.",
+    "Hard"
+  ],
+  [
+    "Food",
+    "Nixtamalization traditionally treats maize with what kind of solution?",
+    "Alkaline",
+    "Strongly acidic",
+    "Concentrated sugar",
+    "Pure ethanol",
+    "Cooking and soaking maize with an alkali such as lime helps prepare it for masa.",
+    "Hard"
+  ],
+  [
+    "Food",
+    "Which French mother sauce is an emulsion of egg yolks and butter?",
+    "Hollandaise",
+    "Béchamel",
+    "Velouté",
+    "Espagnole",
+    "Hollandaise emulsifies butter into an egg-yolk mixture, usually with an acid.",
+    "Hard"
+  ],
+  [
+    "Food",
+    "Which starch component is especially abundant in glutinous rice?",
+    "Amylopectin",
+    "Amylose",
+    "Cellulose",
+    "Pectin",
+    "Glutinous rice starch consists almost entirely of highly branched amylopectin.",
+    "Hard"
+  ],
+  [
+    "Food",
+    "Guanciale, traditionally used in Roman carbonara, comes from which cut?",
+    "Pork jowl",
+    "Pork belly",
+    "Pork shoulder",
+    "Pork loin",
+    "Guanciale is cured pork cheek or jowl; pancetta comes from the belly.",
+    "Hard"
+  ],
+  [
+    "Food",
+    "Which French spice blend traditionally combines pepper, cloves, nutmeg and ginger?",
+    "Quatre épices",
+    "Ras el hanout",
+    "Za'atar",
+    "Baharat",
+    "Quatre épices means four spices, though individual recipes vary.",
+    "Hard"
+  ],
+  [
+    "Food",
+    "Which acid is chiefly associated with the fermentation of sauerkraut?",
+    "Lactic acid",
+    "Acetic acid",
+    "Citric acid",
+    "Malic acid",
+    "Lactic acid bacteria convert vegetable sugars into lactic acid.",
+    "Hard"
+  ],
+  [
+    "Food",
+    "Pectin, used to help jam set, belongs to which chemical class?",
+    "Polysaccharides",
+    "Proteins",
+    "Triglycerides",
+    "Alcohols",
+    "Pectin is a complex carbohydrate found in plant cell walls.",
+    "Hard"
+  ],
+  [
+    "Food",
+    "Sichuan pepper comes from plants in which genus?",
+    "Zanthoxylum",
+    "Piper",
+    "Capsicum",
+    "Zingiber",
+    "Sichuan pepper is the dried outer husk of fruits from Zanthoxylum species.",
+    "Hard"
+  ],
+  [
+    "Food",
+    "The pasta name orecchiette means what in Italian?",
+    "Little ears",
+    "Priest stranglers",
+    "Little radiators",
+    "Corkscrews",
+    "Its small, concave shape resembles an ear.",
+    "Hard"
+  ],
+  [
+    "Sports",
+    "Which event ends the first day of a standard men's decathlon?",
+    "400 metres",
+    "800 metres",
+    "1,500 metres",
+    "110-metre hurdles",
+    "The first day runs through 100m, long jump, shot put, high jump and 400m.",
+    "Hard"
+  ],
+  [
+    "Sports",
+    "Which race is the final event in the standard women's outdoor heptathlon?",
+    "800 metres",
+    "400 metres",
+    "1,500 metres",
+    "200 metres",
+    "The second day consists of long jump, javelin and 800m.",
+    "Hard"
+  ],
+  [
+    "Sports",
+    "What is the maximum snooker break without a free ball, using all 15 reds?",
+    "147",
+    "148",
+    "150",
+    "155",
+    "Fifteen reds with fifteen blacks yield 120 points; the six colours add 27.",
+    "Hard"
+  ],
+  [
+    "Sports",
+    "In a five-day, two-innings cricket match with play on day one, what first-innings lead permits enforcing the follow-on?",
+    "200 runs",
+    "100 runs",
+    "150 runs",
+    "250 runs",
+    "MCC Law 14 sets a 200-run lead for matches of five days or more.",
+    "Hard"
+  ],
+  [
+    "Sports",
+    "How many feathers are fixed into a regulation feathered badminton shuttle?",
+    "16",
+    "12",
+    "14",
+    "18",
+    "BWF rules specify 16 feathers fixed into the base.",
+    "Hard"
+  ],
+  [
+    "Sports",
+    "Traditional competition curling stones are made chiefly from which rock?",
+    "Granite",
+    "Basalt",
+    "Limestone",
+    "Slate",
+    "Curling stones use selected granites suited to repeated contact with ice.",
+    "Hard"
+  ],
+  [
+    "Sports",
+    "How high is a regulation table-tennis net above the playing surface?",
+    "15.25 cm",
+    "12.5 cm",
+    "15 cm",
+    "17.5 cm",
+    "The top of the net is 15.25 cm above the table along its whole length.",
+    "Hard"
+  ],
+  [
+    "Sports",
+    "In standard point-a-rally squash, a game is normally played to how many points?",
+    "11",
+    "9",
+    "15",
+    "21",
+    "At 10–10, play continues until one player leads by two points.",
+    "Hard"
+  ],
+  [
+    "Sports",
+    "How many points is a drop goal worth in rugby union?",
+    "3",
+    "1",
+    "2",
+    "5",
+    "A dropped goal in rugby union is worth three points.",
+    "Hard"
+  ],
+  [
+    "Sports",
+    "Which event concludes a standard men's decathlon?",
+    "1,500 metres",
+    "800 metres",
+    "400 metres",
+    "3,000 metres",
+    "The 1,500 metres follows the javelin on the second day.",
+    "Hard"
+  ],
+  [
+    "Wildcards",
+    "What is the hexadecimal number 2F in decimal?",
+    "47",
+    "31",
+    "45",
+    "63",
+    "Hexadecimal F is 15, so 2F equals 2 × 16 + 15 = 47.",
+    "Hard"
+  ],
+  [
+    "Wildcards",
+    "Two fair six-sided dice are rolled. What is the probability their sum is 8?",
+    "5/36",
+    "1/6",
+    "1/9",
+    "7/36",
+    "The five ordered outcomes are (2,6), (3,5), (4,4), (5,3) and (6,2).",
+    "Hard"
+  ],
+  [
+    "Wildcards",
+    "How many triangular faces does a regular icosahedron have?",
+    "20",
+    "12",
+    "16",
+    "24",
+    "An icosahedron has 20 faces, 30 edges and 12 vertices.",
+    "Hard"
+  ],
+  [
+    "Wildcards",
+    "What is the binary number 101101 in decimal?",
+    "45",
+    "37",
+    "43",
+    "53",
+    "The nonzero place values are 32, 8, 4 and 1, which sum to 45.",
+    "Hard"
+  ],
+  [
+    "Wildcards",
+    "What is the value of 7 factorial, written 7!?",
+    "5,040",
+    "720",
+    "40,320",
+    "5,760",
+    "7! = 7 × 6 × 5 × 4 × 3 × 2 × 1 = 5,040.",
+    "Hard"
+  ],
+  [
+    "Wildcards",
+    "Which number equals both 1³ + 12³ and 9³ + 10³?",
+    "1,729",
+    "1,728",
+    "1,730",
+    "1,927",
+    "Both pairs sum to 1,729, the number associated with Hardy and Ramanujan's taxi story.",
+    "Hard"
+  ],
+  [
+    "Wildcards",
+    "In typography, kerning adjusts what?",
+    "Spacing between particular pairs of characters",
+    "Spacing between lines of text",
+    "The weight of a typeface",
+    "The height of capital letters",
+    "Kerning changes specific letter pairs; tracking changes spacing across a range of text.",
+    "Hard"
+  ],
+  [
+    "Wildcards",
+    "Which kind of cryptography uses a mathematically related public key and private key?",
+    "Asymmetric cryptography",
+    "Symmetric cryptography",
+    "A simple substitution cipher",
+    "An unkeyed hash function",
+    "Asymmetric systems use a key pair with different public and private roles.",
+    "Hard"
+  ],
+  [
+    "Wildcards",
+    "In an abugida, a basic consonant symbol typically includes what?",
+    "An inherent vowel",
+    "A fixed tone",
+    "A word separator",
+    "A mandatory final consonant",
+    "Vowel signs modify or suppress the inherent vowel associated with a consonant.",
+    "Hard"
+  ],
+  [
+    "Wildcards",
+    "What is the contrapositive of 'If P, then Q'?",
+    "If not Q, then not P",
+    "If Q, then P",
+    "If not P, then not Q",
+    "P if and only if Q",
+    "A conditional and its contrapositive are logically equivalent.",
+    "Hard"
+  ]
 ]

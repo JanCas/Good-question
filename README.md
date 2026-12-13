@@ -1,6 +1,8 @@
 # Good Question
 
-Live trivia for up to 12 friends on their own phones. Six categories, 60 questions, five- or ten-question games, timed questions, a leaderboard, and solo practice. No player account or ChatGPT login is required.
+Live trivia for up to 12 friends on their own phones. Six categories, 120 questions (60 Classic and 60 Hard), five- or ten-question games, timed questions, a leaderboard, and solo practice. No player account or ChatGPT login is required.
+
+Choose **Hard** for the new challenging set, **Classic** for the original set, or **Mixed** to draw from both. Each category has ten questions at each level.
 
 ## GitHub Pages
 

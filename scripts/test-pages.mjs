@@ -5,6 +5,15 @@ import vm from 'node:vm';
 import {createRoom,dispatch} from '../pages/core.mjs';
 import {createApi} from '../docs/network.mjs';
 const bank=JSON.parse(await readFile('worker/questions.json','utf8'));
+for(const category of ['Science','World','Culture','Food','Sports','Wildcards']){
+ for(const difficulty of ['Classic','Mixed','Hard']){
+  const room=createRoom({name:'Difficulty test',category,difficulty,rounds:10},bank);
+  assert.equal(room.questions.length,10);assert.equal(new Set(room.questions.map(q=>q.id)).size,10);
+  assert.ok(room.questions.every(q=>bank[q.id][0]===category));
+  if(difficulty!=='Mixed')assert.ok(room.questions.every(q=>(bank[q.id][7]||'Classic')===difficulty));
+  assert.equal(dispatch(room,'state',null,room.players[0].token,bank).difficulty,difficulty);
+ }
+}
 const html=await readFile('docs/index.html','utf8');
 const script=html.match(/<script type="module">([\s\S]*?)<\/script>/)[1].replace(/^import .*;$/m,'');
 new vm.Script(script);

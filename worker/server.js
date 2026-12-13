@@ -17,13 +17,14 @@ export default {async fetch(request,env){
   if(u.pathname==='/api/rooms' && request.method==='POST'){
    const name=cleanName(body.name); if(!name) fail('Enter a nickname first.');
    const category=CATEGORIES.includes(body.category)?body.category:'Everything';
+   const difficulty=['Classic','Mixed','Hard'].includes(body.difficulty)?body.difficulty:'Mixed';
    const rounds=[5,10].includes(body.rounds)?body.rounds:10; const duration=[15,20,30].includes(body.duration)?body.duration:20;
-   const pool=BANK.map((q,i)=>({q,i})).filter(x=>category==='Everything'||x.q[0]===category);
+   const pool=BANK.map((q,i)=>({q,i})).filter(x=>(category==='Everything'||x.q[0]===category)&&(difficulty==='Mixed'||(x.q[7]||'Classic')===difficulty));
    const questions=mix(pool).slice(0,rounds).map(({q,i})=>({id:i,order:mix([0,1,2,3])}));
    const id=crypto.randomUUID(),secret=crypto.randomUUID();let code;let created=false;
    for(let attempt=0;attempt<5&&!created;attempt++){
     code=Array.from(crypto.getRandomValues(new Uint8Array(6)),v=>'ABCDEFGHJKLMNPQRSTUVWXYZ'[v%24]).join('');
-    const result=await db.prepare('INSERT OR IGNORE INTO rooms (code,host,category,rounds,duration,questions,created) VALUES (?,?,?,?,?,?,?)').bind(code,id,category,rounds,duration,JSON.stringify(questions),Date.now()).run();created=result.meta.changes>0;
+    const result=await db.prepare('INSERT OR IGNORE INTO rooms (code,host,category,difficulty,rounds,duration,questions,created) VALUES (?,?,?,?,?,?,?,?)').bind(code,id,category,difficulty,rounds,duration,JSON.stringify(questions),Date.now()).run();created=result.meta.changes>0;
    }
    if(!created) fail('Could not create a room. Please try again.',503);
    await db.prepare('INSERT INTO players (id,token,room,name,joined) VALUES (?,?,?,?,?)').bind(id,secret,code,name,Date.now()).run();
@@ -68,7 +69,7 @@ export default {async fetch(request,env){
   }
   if(!action&&request.method==='GET'){
    const mine=answers.find(a=>a.player===player.id);
-   return json({code,status:room.status,category:room.category,rounds:room.rounds,duration:room.duration,round:room.current,deadline,serverTime:now,host:room.host===player.id,me:player.id,players:players.map(p=>({...p,answered:answers.some(a=>a.player===p.id)})),answered:answers.length,revealed,choice:mine?.choice??null,points:revealed?mine?.points??0:null,question:room.status==='playing'?{category:q[0],text:q[1],options:selected.order.map(i=>q[2+i]),...(revealed?{correct:selected.order.indexOf(0),explanation:q[6]}:{})}:null});
+   return json({code,status:room.status,category:room.category,difficulty:room.difficulty||'Mixed',rounds:room.rounds,duration:room.duration,round:room.current,deadline,serverTime:now,host:room.host===player.id,me:player.id,players:players.map(p=>({...p,answered:answers.some(a=>a.player===p.id)})),answered:answers.length,revealed,choice:mine?.choice??null,points:revealed?mine?.points??0:null,question:room.status==='playing'?{category:q[0],text:q[1],options:selected.order.map(i=>q[2+i]),...(revealed?{correct:selected.order.indexOf(0),explanation:q[6]}:{})}:null});
   }
   fail('Unknown action.',405);
  }catch(e){if(!e.status) console.error('Game API error',e.message);return json({error:e.status?e.message:'Something went wrong. Please try again.'},e.status||500);}

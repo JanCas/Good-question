@@ -1,5 +1,5 @@
-import {createRoom,dispatch} from './core.mjs';
-import bank from './questions.mjs';
+import {createRoom,dispatch} from './core.mjs?v=87998e5db1b7';
+import bank from './questions.mjs?v=87998e5db1b7';
 const prefix='good-question-pages-v1-';
 const error=(message,status)=>Object.assign(new Error(message),status?{status}:{});
 const friendly=e=>e?.type==='unavailable-id'?'This room is open in another tab. Close that tab and refresh here.':e?.type==='peer-unavailable'?'The host is offline, or the room code is incorrect. Ask the host to keep the game open.':'Could not connect to the room. Keep the host’s tab open and try another network if needed.';

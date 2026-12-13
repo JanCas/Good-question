@@ -10,10 +10,23 @@ const {default:worker}=await import('data:text/javascript;base64,'+Buffer.from(s
 const html=await readFile('worker/game.html','utf8');
 new vm.Script(html.match(/<script>([\s\S]*?)<\/script>/)[1]);
 const bank=JSON.parse(await readFile('worker/questions.json','utf8'));
-assert.equal(bank.length,60);
-assert.equal(new Set(bank.map(q=>q[1])).size,60);
-for(const q of bank){assert.equal(q.length,7);assert.equal(new Set(q.slice(2,6)).size,4)}
+assert.equal(bank.length,120);
+assert.equal(new Set(bank.map(q=>q[1])).size,120);
+for(const q of bank){assert.ok([7,8].includes(q.length));assert.equal(new Set(q.slice(2,6)).size,4)}
+for(const category of ['Science','World','Culture','Food','Sports','Wildcards']){
+ assert.equal(bank.filter(q=>q[0]===category&&q[7]==='Hard').length,10);
+ assert.equal(bank.filter(q=>q[0]===category&&!q[7]).length,10);
+}
 async function call(path,data,token){const r=await worker.fetch(new Request('https://trivia.test/api/'+path,{method:data?'POST':'GET',headers:{...(token?{Authorization:'Bearer '+token}:{}),...(data?{'Content-Type':'application/json',Origin:'https://trivia.test'}:{})},body:data?JSON.stringify(data):undefined}),env);return {status:r.status,body:await r.json()}}
+for(const difficulty of ['Classic','Mixed','Hard']){
+ const made=(await call('rooms',{name:'Difficulty test',category:'Culture',difficulty,rounds:10})).body;
+ const saved=db.prepare('SELECT * FROM rooms WHERE code=?').get(made.code);
+ assert.equal(saved.difficulty,difficulty);
+ const selected=JSON.parse(saved.questions);assert.equal(selected.length,10);assert.equal(new Set(selected.map(q=>q.id)).size,10);
+ assert.ok(selected.every(q=>bank[q.id][0]==='Culture'));
+ if(difficulty!=='Mixed')assert.ok(selected.every(q=>(bank[q.id][7]||'Classic')===difficulty));
+ assert.equal((await call('rooms/'+made.code,null,made.token)).body.difficulty,difficulty);
+}
 const make=await call('rooms',{name:'Host',rounds:5,category:'Science',duration:20});assert.equal(make.status,200);
 const {code,token:host}=make.body;
 const join=await call('rooms/'+code+'/join',{name:'Friend'});assert.equal(join.status,200);const friend=join.body.token;
@@ -49,4 +62,4 @@ assert.equal((await call('rooms/'+full.code+'/join',{name:'Overflow'})).status,4
 db.prepare('UPDATE rooms SET created=? WHERE code=?').run(Date.now()-86400001,full.code);
 assert.equal((await call('rooms/'+full.code,null,full.token)).status,410);
 const cross=await worker.fetch(new Request('https://trivia.test/api/rooms',{method:'POST',headers:{Origin:'https://other.test','Content-Type':'application/json'},body:JSON.stringify({name:'No'})}),env);assert.equal(cross.status,403);
-console.log('PASS: 60-question bank, browser script syntax, two-player full game, hidden answers, host authorization, duplicate answers, stale rounds, scoring, timeouts, capacity, expiration, origin checks.');
+console.log('PASS: 120-question bank, browser script syntax, two-player full game, hidden answers, host authorization, duplicate answers, stale rounds, scoring, timeouts, capacity, expiration, origin checks.');

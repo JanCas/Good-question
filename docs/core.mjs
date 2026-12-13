@@ -6,8 +6,9 @@ export function createRoom(options,bank,now=Date.now()){
  const name=nameOf(options.name);if(!name)fail('Enter a nickname first.');
  const category=categories.includes(options.category)?options.category:'Everything';
  const rounds=[5,10].includes(options.rounds)?options.rounds:10;
+ const difficulty=['Classic','Mixed','Hard'].includes(options.difficulty)?options.difficulty:'Mixed';
  const id=crypto.randomUUID(),token=crypto.randomUUID();
- return {code:Array.from(crypto.getRandomValues(new Uint8Array(6)),v=>'ABCDEFGHJKLMNPQRSTUVWXYZ'[v%24]).join(''),host:id,category,rounds,duration:20,status:'lobby',current:0,started:0,created:now,questions:shuffle(bank.map((q,i)=>({q,i})).filter(x=>category==='Everything'||x.q[0]===category)).slice(0,rounds).map(x=>({id:x.i,order:shuffle([0,1,2,3])})),players:[{id,token,name,joined:now}],answers:[]};
+ return {code:Array.from(crypto.getRandomValues(new Uint8Array(6)),v=>'ABCDEFGHJKLMNPQRSTUVWXYZ'[v%24]).join(''),host:id,category,difficulty,rounds,duration:20,status:'lobby',current:0,started:0,created:now,questions:shuffle(bank.map((q,i)=>({q,i})).filter(x=>(category==='Everything'||x.q[0]===category)&&(difficulty==='Mixed'||(x.q[7]||'Classic')===difficulty))).slice(0,rounds).map(x=>({id:x.i,order:shuffle([0,1,2,3])})),players:[{id,token,name,joined:now}],answers:[]};
 }
 export function dispatch(room,action,data,token,bank,now=Date.now()){
  if(!room||now-room.created>86400000)fail('This room has expired. Create a new game.',410);
@@ -42,5 +43,5 @@ export function dispatch(room,action,data,token,bank,now=Date.now()){
  if(action!=='state')fail('Unknown game action.');
  const mine=answers.find(a=>a.player===me.id);
  const players=room.players.map(p=>({id:p.id,name:p.name,joined:p.joined,score:room.answers.filter(a=>a.player===p.id).reduce((s,a)=>s+a.points,0),answered:answers.some(a=>a.player===p.id)})).sort((a,b)=>b.score-a.score||a.joined-b.joined);
- return {code:room.code,status:room.status,category:room.category,rounds:room.rounds,duration:room.duration,round:room.current,deadline,serverTime:now,host:me.id===room.host,me:me.id,players,answered:answers.length,revealed,choice:mine?.choice??null,points:revealed?mine?.points??0:null,question:room.status==='playing'?{category:q[0],text:q[1],options:selected.order.map(i=>q[2+i]),...(revealed?{correct:selected.order.indexOf(0),explanation:q[6]}:{})}:null};
+ return {code:room.code,status:room.status,category:room.category,difficulty:room.difficulty||'Mixed',rounds:room.rounds,duration:room.duration,round:room.current,deadline,serverTime:now,host:me.id===room.host,me:me.id,players,answered:answers.length,revealed,choice:mine?.choice??null,points:revealed?mine?.points??0:null,question:room.status==='playing'?{category:q[0],text:q[1],options:selected.order.map(i=>q[2+i]),...(revealed?{correct:selected.order.indexOf(0),explanation:q[6]}:{})}:null};
 }

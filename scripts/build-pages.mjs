@@ -1,4 +1,5 @@
 import {readFile,writeFile,mkdir,copyFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
 await mkdir('docs',{recursive:true});
 let html=await readFile('worker/game.html','utf8');
 const original=/async function api\(path,data\)\{[^\n]+\}/;
@@ -11,10 +12,14 @@ html=html.replace('Send the link to your group chat, or have your friends enter 
 html=html.replace('Invite everyone before starting. Rooms last 24 hours. Only your first answer counts.','Invite everyone before starting. Keep the host’s tab open and device awake. Rooms last up to 24 hours. Only your first answer counts. Some networks may block connections; try another network if joining fails.');
 html=html.replace('Connection interrupted. Reconnecting automatically…','Connection interrupted. Keep the host’s tab open. Reconnecting automatically…');
 html=html.replace('pollFailures++;','pollFailures++;if(!game){$("#app").innerHTML=\'<div class="screen"><div class="connection" role="status">\'+esc(e.message)+\'</div><p>Trying to reconnect. The host must keep the room open.</p><button class="outline" id="retryHome" style="margin-top:20px">Back to home</button></div>\';$("#retryHome").onclick=()=>{safeStore.remove("gq-pages-session");history.replaceState(null,"",location.pathname);home()};}');
-await writeFile('docs/index.html',html);
-await copyFile('pages/core.mjs','docs/core.mjs');
-await copyFile('pages/network.mjs','docs/network.mjs');
 const bank=JSON.parse(await readFile('worker/questions.json','utf8'));
+const core=await readFile('pages/core.mjs','utf8');
+const network=await readFile('pages/network.mjs','utf8');
+const version=createHash('sha256').update(html+core+network+JSON.stringify(bank)).digest('hex').slice(0,12);
+html=html.replace('"./network.mjs"','"./network.mjs?v='+version+'"');
+await writeFile('docs/index.html',html);
+await writeFile('docs/core.mjs',core);
+await writeFile('docs/network.mjs',network.replace("'./core.mjs'","'./core.mjs?v="+version+"'").replace("'./questions.mjs'","'./questions.mjs?v="+version+"'"));
 await writeFile('docs/questions.mjs','export default '+JSON.stringify(bank)+';\n');
 await writeFile('docs/.nojekyll','');
 console.log('Built GitHub Pages multiplayer game in docs/.');

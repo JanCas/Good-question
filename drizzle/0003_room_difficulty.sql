@@ -1,0 +1,1 @@
+ALTER TABLE rooms ADD COLUMN difficulty TEXT NOT NULL DEFAULT 'Mixed';
